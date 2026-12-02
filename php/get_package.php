@@ -6,7 +6,7 @@ $tracking = strtoupper(trim($_GET["tracking"] ?? ""));
 
 $stmt = $conn->prepare(
     "SELECT id, tracking, weight, destination, priority,
-    status, updated_at
+    status, updated_at, signed_by, signed_at
     FROM packages WHERE tracking = ?"
 );
 
