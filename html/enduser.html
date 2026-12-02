@@ -57,11 +57,48 @@
             <p><strong>Destination:</strong> {{ pkg.destination }}</p>
             <p><strong>Last Update:</strong> {{ pkg.updated_at }}</p>
 
+            <div ng-show="pkg.status === 'Delivered' && !pkg.signed_at">
+                <h3>Sign for Your Package</h3>
+
+                <form ng-submit="confirmReceipt()">
+                    <label for="sign-name">
+                        Type your full name as your signature
+                    </label>
+
+                    <input
+                        type="text"
+                        id="sign-name"
+                        ng-model="signName"
+                        maxlength="100"
+                        required
+                    >
+
+                    <button type="submit">Confirm Receipt</button>
+                </form>
+            </div>
+
+            <p ng-show="pkg.signed_at">
+                <strong>Signed by:</strong>
+                {{ pkg.signed_by }} on {{ pkg.signed_at }}
+            </p>
+
+            <p ng-show="signMessage">{{ signMessage }}</p>
+
             <h3>Transit History</h3>
 
             <ul>
                 <li ng-repeat="event in pkg.history">
                     {{ event.event_time }}: {{ event.status }}
+                </li>
+            </ul>
+        </section>
+
+        <section class="card" ng-show="pkg">
+            <h2>Notifications ({{ notifications.length }})</h2>
+
+            <ul class="notifications">
+                <li ng-repeat="note in notifications">
+                    <strong>{{ note.time }}</strong>: {{ note.text }}
                 </li>
             </ul>
         </section>
