@@ -92,6 +92,8 @@ function loadQueue(packageToShow) {
                 $queue.append($card);
             });
 
+            fillPackageList(packages, packageToShow);
+
             // Show the first package on the map when the page opens
             if (!packageToShow) {
                 moveCart(packages[0]);
@@ -101,6 +103,35 @@ function loadQueue(packageToShow) {
             showMessage("Could not load the delivery queue.", true);
         });
 }
+
+// Tracking number dropdown: pick which package the route map shows
+let activePackages = [];
+
+function fillPackageList(packages, packageToShow) {
+    activePackages = packages;
+    const $select = $("#map-package").empty();
+
+    packages.forEach(function (p) {
+        $("<option></option>")
+            .val(p.tracking)
+            .text(p.tracking + " - " + p.destination + " (" + p.status + ")")
+            .appendTo($select);
+    });
+
+    // Keep the package that was just updated selected, if it is still active
+    if (packageToShow && $select.find("option[value='" + packageToShow.tracking + "']").length) {
+        $select.val(packageToShow.tracking);
+    }
+}
+
+$("#map-package").on("change", function () {
+    const tracking = $(this).val();
+    const chosen = activePackages.find(function (p) { return p.tracking === tracking; });
+
+    if (chosen) {
+        moveCart(chosen);
+    }
+});
 
 // One listener for every status button, including ones added later
 $("#queue").on("click", "button", function () {
