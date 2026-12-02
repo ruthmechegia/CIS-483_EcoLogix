@@ -3,24 +3,24 @@ css/layout.css: .container {
     max-width: 1000px;
     margin: 30px auto;
 }
- 
+
 .card-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
- 
+
 .card {
     background-color: white;
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 8px;
 }
- 
+
 section {
     margin-bottom: 25px;
 }
- 
+
 
 @media (max-width: 900px) {
     .card-container {
