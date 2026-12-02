@@ -34,8 +34,7 @@ class Vehicle {
     }
 }
 
-const CART_ID = 3;
-const cart = new Vehicle(CART_ID, "Cart 03", null, false);
+let cart = new Vehicle(3, "Cart 03", null, false);
 const courier = new EcoCourier("Student Courier", cart, null);
 const MILESTONES = ["Loaded", "En Route", "Delivered"];
 
@@ -127,7 +126,8 @@ $("#queue").on("click", "button", function () {
 function loadTelemetry() {
     $.getJSON(NODE_API + "telemetry")
         .done(function (data) {
-            const reading = data.carts.find(function (c) { return c.id === CART_ID; });
+            fillCartList(data.carts);
+            const reading = data.carts.find(function (c) { return c.id === cart.id; });
             cart.update(reading);
             courier.battery = cart.battery;
 
@@ -141,13 +141,40 @@ function loadTelemetry() {
         });
 }
 
+// Cart picker: one option per cart, showing its live battery
+function fillCartList(carts) {
+    const $select = $("#cart-select");
+
+    carts.forEach(function (c) {
+        let $option = $select.find("option[value='" + c.id + "']");
+        if (!$option.length) {
+            $option = $("<option></option>").val(c.id).appendTo($select);
+        }
+        $option.text(c.name + " (" + c.battery + "%" + (c.charging ? ", charging" : "") + ")");
+    });
+
+    $select.val(String(cart.id));
+}
+
+// Courier switches to another cart
+$("#cart-select").on("change", function () {
+    const id = Number($(this).val());
+    const name = $(this).find("option:selected").text().split(" (")[0];
+
+    cart = new Vehicle(id, name, null, false);
+    courier.vehicle = cart;
+    $("#cart-marker").text(name);
+    showMessage("Switched to " + name + ".");
+    loadTelemetry();
+});
+
 // Courier reports the battery level shown on the cart
 $("#battery-form").on("submit", function (event) {
     event.preventDefault();
     const level = Number($("#battery-input").val());
 
     $.ajax({
-        url: NODE_API + "carts/" + CART_ID + "/battery",
+        url: NODE_API + "carts/" + cart.id + "/battery",
         method: "POST",
         contentType: "application/json",
         data: JSON.stringify({ battery: level })
