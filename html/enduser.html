@@ -103,21 +103,27 @@
             </ul>
         </section>
 
-        <section class="card">
+        <section class="card" ng-show="pkg">
             <h2>Delivery Preference</h2>
 
-            <label for="preference">Choose a delivery location</label>
+            <label for="preference">Where should we leave {{ pkg.tracking }}?</label>
 
-            <select id="preference" name="preference" ng-model="preference">
+            <select id="preference" name="preference" ng-model="preference"
+                ng-disabled="pkg.status === 'Delivered'">
                 <option>Front Desk</option>
                 <option>Campus Locker</option>
                 <option>Department Office</option>
             </select>
 
             <p>
-                Your packages will be left at:
+                Your package will be left at:
                 <strong>{{ preference }}</strong>
             </p>
+
+            <button type="button" ng-click="savePreference()"
+                ng-hide="pkg.status === 'Delivered'">Save Preference</button>
+
+            <p ng-show="preferenceMessage">{{ preferenceMessage }}</p>
         </section>
 
         <section class="card" ng-show="pkg">
