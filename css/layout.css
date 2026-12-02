@@ -65,3 +65,45 @@ section {
         box-sizing: border-box;
     }
 }
+/* Courier route map: the cart marker slides along the line */
+.route-map {
+    position: relative;
+    height: 50px;
+    margin: 20px 0 10px;
+}
+
+.route-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    border-top: 4px dashed #5b2a86;
+}
+
+.cart-marker {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    padding: 6px 10px;
+    border-radius: 16px;
+    background: #2e7d32;
+    color: white;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.cart-marker.low-battery {
+    background: #c62828;
+}
+
+.route-stops {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .route-stops {
+        font-size: 12px;
+    }
+}
