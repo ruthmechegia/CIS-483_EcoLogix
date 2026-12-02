@@ -8,6 +8,7 @@ app.controller("TrackingController", function ($scope, $http) {
     $scope.signName = "";
     $scope.signMessage = "";
     $scope.preference = "Front Desk";
+    $scope.preferenceMessage = "";
 
     const MESSAGES = {
         "Checked In": "Your package arrived at the central hub.",
@@ -32,6 +33,8 @@ app.controller("TrackingController", function ($scope, $http) {
         })
         .then(function (response) {
             $scope.pkg = response.data;
+            $scope.preference = response.data.delivery_preference;
+            $scope.preferenceMessage = "";
 
             $scope.notifications = response.data.history
                 .slice()
@@ -69,6 +72,24 @@ app.controller("TrackingController", function ($scope, $http) {
             $scope.signMessage =
                 (response.data && response.data.error)
                 || "Could not save your signature.";
+        });
+    };
+
+    // Save the delivery location preference for this package
+    $scope.savePreference = function () {
+        $scope.preferenceMessage = "";
+
+        $http.post("../php/save_preference.php", {
+            tracking: $scope.pkg.tracking,
+            preference: $scope.preference
+        })
+        .then(function () {
+            $scope.pkg.delivery_preference = $scope.preference;
+            $scope.preferenceMessage = "Saved! The courier will leave it at " + $scope.preference + ".";
+        }, function (response) {
+            $scope.preferenceMessage =
+                (response.data && response.data.error)
+                || "Could not save your preference.";
         });
     };
 });

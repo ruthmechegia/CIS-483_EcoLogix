@@ -3,7 +3,7 @@ header("Content-Type: application/json");
 require_once "db.php";
 
 $sql = "SELECT id, tracking, weight, dimensions, destination,
-        priority, status, updated_at FROM packages";
+        priority, status, updated_at, delivery_preference FROM packages";
 
 // Hide delivered packages when requested by the Courier page
 if (isset($_GET["active"])) {

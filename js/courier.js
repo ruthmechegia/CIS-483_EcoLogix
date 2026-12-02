@@ -78,7 +78,7 @@ function loadQueue(packageToShow) {
                     .text(packageItem.tracking + " to " + packageItem.destination)
                     .appendTo($card);
                 $("<p></p>")
-                    .text("Priority: " + packageItem.priority + " | Status: " + packageItem.status)
+                    .text("Priority: " + packageItem.priority + " | Status: " + packageItem.status + " | Leave at: " + packageItem.delivery_preference)
                     .appendTo($card);
 
                 MILESTONES.forEach(function (milestone) {
